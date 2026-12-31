@@ -2,6 +2,10 @@
 
 Bring App Store and Google Play purchases into your own database through RevenueCat.
 
+```sh
+npm install @devmonks/subscriptions-core @devmonks/subscriptions-revenuecat
+```
+
 Use it together with `@devmonks/subscriptions-core`.
 
 ```ts

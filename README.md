@@ -31,11 +31,17 @@ It doesn't matter whether the user paid on your website, in the App Store or on 
 | `@devmonks/subscriptions-revenuecat` | App Store and Google Play purchases through RevenueCat | Ready |
 | `@devmonks/subscriptions-nmi` | Web payments through NMI | Not built yet, don't use it |
 
-The packages aren't on npm yet. For now you build them here and copy the files into your project. The [install guide](docs/install.md) shows how.
+These packages are new, so expect some changes before version 1.0.
 
 ## Quick start
 
-**1. Install the packages and create the tables.** Follow the [install guide](docs/install.md).
+**1. Install the packages:**
+
+```sh
+npm install @devmonks/subscriptions-core @devmonks/subscriptions-paddle
+```
+
+Then create the tables. The [install guide](docs/install.md#create-the-tables) shows how.
 
 **2. Add the plugin.** Say what you sell and what each product unlocks:
 
@@ -115,6 +121,13 @@ bun run test
 ```
 
 The exact behaviour is written down in [`openspec/specs/`](openspec/specs/). If you change what the code does, change the spec too.
+
+## Release
+
+1. Run `bash scripts/version.sh set 0.2.0` with the new version, then commit and merge to `main`.
+2. Tag that commit: `git tag v0.2.0 && git push origin v0.2.0`.
+
+GitHub Actions runs all the checks and publishes the packages to npm.
 
 ## Licence
 

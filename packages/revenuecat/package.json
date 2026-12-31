@@ -1,7 +1,6 @@
 {
   "name": "@devmonks/subscriptions-revenuecat",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Bring App Store and Google Play purchases into your database through RevenueCat. For @devmonks/subscriptions-core.",
   "license": "MIT",
   "author": "Dev Monks",
@@ -20,6 +19,9 @@
       "default": "./dist/index.js"
     }
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": ["dist"],
   "scripts": {
     "build": "tsup",
@@ -30,10 +32,7 @@
     "openapi-fetch": "0.17.0"
   },
   "peerDependencies": {
-    "@devmonks/subscriptions-core": "0.0.0"
-  },
-  "peerDependenciesMeta": {
-    "@devmonks/subscriptions-core": { "optional": true }
+    "@devmonks/subscriptions-core": "^0.1.0"
   },
   "devDependencies": {
     "@devmonks/subscriptions-core": "workspace:*",

@@ -1,7 +1,6 @@
 {
   "name": "@devmonks/subscriptions-paddle",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Sell web subscriptions through Paddle: checkout, cancel, change plan and refunds. For @devmonks/subscriptions-core.",
   "license": "MIT",
   "author": "Dev Monks",
@@ -20,6 +19,9 @@
       "default": "./dist/index.js"
     }
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": ["dist"],
   "scripts": {
     "build": "tsup",
@@ -31,10 +33,7 @@
     "openapi-fetch": "0.17.0"
   },
   "peerDependencies": {
-    "@devmonks/subscriptions-core": "0.0.0"
-  },
-  "peerDependenciesMeta": {
-    "@devmonks/subscriptions-core": { "optional": true }
+    "@devmonks/subscriptions-core": "^0.1.0"
   },
   "devDependencies": {
     "@devmonks/subscriptions-core": "workspace:*",

@@ -280,8 +280,8 @@ answer SHALL be `unavailable`. A subscription in a trial SHALL be refused, as fo
 
 #### Scenario: Paddle preview without a cost
 
-- **WHEN** Paddle's answer has a negative amount to pay, or lacks an amount, the currency or a
-  readable next billing date
+- **WHEN** Paddle's answer is empty, has a negative amount to pay, or lacks an amount, the currency
+  or a readable next billing date
 - **THEN** the answer is `unavailable`
 
 #### Scenario: Paddle preview in a trial

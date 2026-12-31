@@ -1,7 +1,6 @@
 {
   "name": "@devmonks/subscriptions-core",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Better Auth plugin that tracks subscriptions and tells you who has access. Works with Postgres, SQLite and Cloudflare D1.",
   "license": "MIT",
   "author": "Dev Monks",
@@ -23,6 +22,9 @@
       "types": "./dist/d1.d.ts",
       "default": "./dist/d1.js"
     }
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": ["dist", "migrations"],
   "scripts": {

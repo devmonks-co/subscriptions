@@ -2,6 +2,10 @@
 
 Sell web subscriptions through Paddle: checkout, cancel, change plan, refunds and the customer portal.
 
+```sh
+npm install @devmonks/subscriptions-core @devmonks/subscriptions-paddle
+```
+
 Use it together with `@devmonks/subscriptions-core`.
 
 ```ts

@@ -2,6 +2,10 @@
 
 A Better Auth plugin that keeps track of subscriptions and tells you who has access.
 
+```sh
+npm install @devmonks/subscriptions-core
+```
+
 You always need this package. Add one more for each service that takes your payments:
 
 - `@devmonks/subscriptions-paddle` for the web

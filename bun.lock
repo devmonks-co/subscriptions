@@ -15,7 +15,7 @@
     },
     "packages/core": {
       "name": "@devmonks/subscriptions-core",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "devDependencies": {
         "@testcontainers/postgresql": "12.2.1",
         "@types/better-sqlite3": "9.6.0",
@@ -57,7 +57,7 @@
     },
     "packages/paddle": {
       "name": "@devmonks/subscriptions-paddle",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "openapi-fetch": "0.17.0",
       },
@@ -71,15 +71,12 @@
         "vitest": "5.1.0",
       },
       "peerDependencies": {
-        "@devmonks/subscriptions-core": "0.0.0",
+        "@devmonks/subscriptions-core": "^0.1.0",
       },
-      "optionalPeers": [
-        "@devmonks/subscriptions-core",
-      ],
     },
     "packages/revenuecat": {
       "name": "@devmonks/subscriptions-revenuecat",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "openapi-fetch": "0.17.0",
       },
@@ -91,11 +88,8 @@
         "vitest": "5.1.0",
       },
       "peerDependencies": {
-        "@devmonks/subscriptions-core": "0.0.0",
+        "@devmonks/subscriptions-core": "^0.1.0",
       },
-      "optionalPeers": [
-        "@devmonks/subscriptions-core",
-      ],
     },
   },
   "packages": {

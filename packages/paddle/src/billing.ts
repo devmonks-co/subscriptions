@@ -39,7 +39,9 @@ type Loose<T> = T extends object ? { [Key in keyof T]?: Loose<T[Key]> | undefine
  * The cost in Paddle's preview, or undefined when a part of it is missing: a cost is never guessed,
  * so nothing Paddle's file promises is taken for granted.
  */
-const costOf = ({ immediate_transaction: now, next_billed_at: next, recurring_transaction_details: recurring }: Loose<SubscriptionPreview>) => {
+const costOf = (preview: Loose<SubscriptionPreview> | null) => {
+  if (preview === null) return undefined;
+  const { immediate_transaction: now, next_billed_at: next, recurring_transaction_details: recurring } = preview;
   // Not `total` and `tax`: they are before earlier credit, and negative for a smaller plan.
   const totals = now?.details?.totals;
   const [payNow, tax, creditUsed, newCredit, renewal] = [
@@ -52,7 +54,7 @@ const costOf = ({ immediate_transaction: now, next_billed_at: next, recurring_tr
   if (payNow === undefined || tax === undefined || creditUsed === undefined || newCredit === undefined) return undefined;
   const currency = recurring?.totals?.currency_code;
   const renewsAt = new Date(next ?? Number.NaN);
-  if (renewal === undefined || currency === undefined || Number.isNaN(renewsAt.getTime())) return undefined;
+  if (renewal === undefined || !currency || Number.isNaN(renewsAt.getTime())) return undefined;
   return { currency, payNow, tax, creditUsed, newCredit, renewsAt, renewal };
 };
 
