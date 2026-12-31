@@ -1,0 +1,6 @@
+# Bun is the package manager only. Node 22 runs the build, the tests and the tooling.
+[install]
+# Strict layout: code can only import packages listed in its own package.json.
+linker = "isolated"
+# Save exact versions, no ^ ranges.
+exact = true

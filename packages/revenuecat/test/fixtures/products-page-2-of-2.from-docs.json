@@ -1,0 +1,23 @@
+{
+  "object": "list",
+  "items": [
+    {
+      "object": "product",
+      "id": "prod3624ad9bf9",
+      "store_identifier": "pro_yearly",
+      "type": "subscription",
+      "state": "active",
+      "subscription": {
+        "duration": "P1Y",
+        "grace_period_duration": null,
+        "trial_duration": null
+      },
+      "one_time": null,
+      "created_at": 1794810060000,
+      "app_id": "app5b1a8c3e",
+      "display_name": "pro_yearly"
+    }
+  ],
+  "next_page": null,
+  "url": "/v2/projects/proj2a4e231d/products"
+}

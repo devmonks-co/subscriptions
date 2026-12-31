@@ -1,0 +1,42 @@
+{
+  "name": "@devmonks/subscriptions-nmi",
+  "version": "0.0.0",
+  "private": true,
+  "description": "NMI web payments for @devmonks/subscriptions-core. Not built yet.",
+  "license": "MIT",
+  "author": "Dev Monks",
+  "keywords": ["better-auth", "subscriptions", "payments", "nmi"],
+  "homepage": "https://github.com/devmonks-co/subscriptions#readme",
+  "bugs": "https://github.com/devmonks-co/subscriptions/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devmonks-co/subscriptions.git",
+    "directory": "packages/nmi"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@devmonks/subscriptions-core": "0.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@devmonks/subscriptions-core": { "optional": true }
+  },
+  "devDependencies": {
+    "@devmonks/subscriptions-core": "workspace:*",
+    "@types/node": "22.20.5",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "subscriptions",
+  "private": true,
+  "description": "Subscriptions and paid access for Better Auth, with Paddle and RevenueCat adapters.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "bun@1.4.2",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "bun run --filter './packages/*' build",
+    "typecheck": "tsc --noEmit && bun run --filter './packages/*' typecheck",
+    "lint": "eslint --max-warnings=0 --report-unused-disable-directives .",
+    "test": "bun run --filter './packages/*' test",
+    "pack": "bash scripts/pack.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.5",
+    "@vitest/eslint-plugin": "1.6.28",
+    "eslint": "10.15.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2"
+  }
+}

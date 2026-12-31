@@ -1,0 +1,6 @@
+schema: spec-driven
+
+context: |
+  A Bun workspace of TypeScript packages: packages/core (a Better Auth plugin), packages/revenuecat
+  and packages/nmi (provider adapters). Every table works on Postgres and on SQLite/D1.
+  Projects use the packages as a local path dependency, not from npm.

@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "customer_id": "01a1d62e-35c3-7535-bd5e-e3efcd0fc872",
+      "entitlements": {
+        "items": [
+          {
+            "created_at": 1794807877538,
+            "display_name": "Pro",
+            "id": "entl478897dca8",
+            "lookup_key": "pro",
+            "object": "entitlement",
+            "project_id": "proj2a4e231d",
+            "state": "active"
+          }
+        ],
+        "next_page": null,
+        "object": "list",
+        "url": "/v2/projects/proj2a4e231d/purchases/purch1a2b3c4d5e/entitlements"
+      },
+      "environment": "production",
+      "id": "purch1a2b3c4d5e",
+      "object": "purchase",
+      "original_customer_id": "01a1d62e-35c3-7535-bd5e-e3efcd0fc872",
+      "ownership": "purchased",
+      "presented_offering_id": "ofrnge1a2b3c4d5",
+      "product_id": "prod1a2b3c4d5e",
+      "purchased_at": 1794817796885,
+      "quantity": 1,
+      "revenue_in_usd": {
+        "commission": 0.0,
+        "currency": "USD",
+        "gross": 99.99,
+        "proceeds": 99.99,
+        "tax": 0.0
+      },
+      "status": "owned",
+      "store": "app_store",
+      "store_purchase_identifier": "12345678"
+    }
+  ],
+  "next_page": null,
+  "object": "list",
+  "url": "/v2/projects/proj2a4e231d/customers/01a1d62e-35c3-7535-bd5e-e3efcd0fc872/purchases"
+}

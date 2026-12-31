@@ -1,0 +1,23 @@
+{
+  "object": "list",
+  "items": [
+    {
+      "object": "product",
+      "id": "prod2c935a7fa7",
+      "store_identifier": "pro_monthly",
+      "type": "subscription",
+      "state": "active",
+      "subscription": {
+        "duration": "P1M",
+        "grace_period_duration": null,
+        "trial_duration": null
+      },
+      "one_time": null,
+      "created_at": 1794810000000,
+      "app_id": "app5b1a8c3e",
+      "display_name": "pro_monthly"
+    }
+  ],
+  "next_page": "/v2/projects/proj2a4e231d/products?limit=1&starting_after=prod2c935a7fa7",
+  "url": "/v2/projects/proj2a4e231d/products"
+}

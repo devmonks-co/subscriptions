@@ -1,0 +1,55 @@
+{
+  "name": "@devmonks/subscriptions-core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Better Auth plugin that tracks subscriptions and tells you who has access. Works with Postgres, SQLite and Cloudflare D1.",
+  "license": "MIT",
+  "author": "Dev Monks",
+  "keywords": ["better-auth", "better-auth-plugin", "subscriptions", "payments", "billing", "entitlements", "drizzle", "postgres", "sqlite", "cloudflare-d1"],
+  "homepage": "https://github.com/devmonks-co/subscriptions#readme",
+  "bugs": "https://github.com/devmonks-co/subscriptions/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devmonks-co/subscriptions.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./d1": {
+      "types": "./dist/d1.d.ts",
+      "default": "./dist/d1.js"
+    }
+  },
+  "files": ["dist", "migrations"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "migrations:generate": "drizzle-kit generate --config drizzle.postgres.config.ts && drizzle-kit generate --config drizzle.sqlite.config.ts"
+  },
+  "peerDependencies": {
+    "better-auth": "^1.7.4",
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@testcontainers/postgresql": "12.2.1",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "22.20.5",
+    "@types/pg": "8.23.1",
+    "better-auth": "1.7.4",
+    "better-sqlite3": "13.2.0",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "miniflare": "4.20260730.0",
+    "pg": "8.23.1",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@devmonks/subscriptions-revenuecat",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Bring App Store and Google Play purchases into your database through RevenueCat. For @devmonks/subscriptions-core.",
+  "license": "MIT",
+  "author": "Dev Monks",
+  "keywords": ["better-auth", "subscriptions", "in-app-purchase", "revenuecat", "app-store", "google-play"],
+  "homepage": "https://github.com/devmonks-co/subscriptions#readme",
+  "bugs": "https://github.com/devmonks-co/subscriptions/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devmonks-co/subscriptions.git",
+    "directory": "packages/revenuecat"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  },
+  "peerDependencies": {
+    "@devmonks/subscriptions-core": "0.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@devmonks/subscriptions-core": { "optional": true }
+  },
+  "devDependencies": {
+    "@devmonks/subscriptions-core": "workspace:*",
+    "@types/node": "22.20.5",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}

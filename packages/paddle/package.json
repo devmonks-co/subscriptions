@@ -1,0 +1,48 @@
+{
+  "name": "@devmonks/subscriptions-paddle",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sell web subscriptions through Paddle: checkout, cancel, change plan and refunds. For @devmonks/subscriptions-core.",
+  "license": "MIT",
+  "author": "Dev Monks",
+  "keywords": ["better-auth", "subscriptions", "payments", "billing", "paddle", "checkout"],
+  "homepage": "https://github.com/devmonks-co/subscriptions#readme",
+  "bugs": "https://github.com/devmonks-co/subscriptions/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devmonks-co/subscriptions.git",
+    "directory": "packages/paddle"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "openapi:generate": "openapi-typescript openapi/subscriptions.2026-12-22.yaml -o src/openapi.d.ts && eslint --fix src/openapi.d.ts"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0"
+  },
+  "peerDependencies": {
+    "@devmonks/subscriptions-core": "0.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@devmonks/subscriptions-core": { "optional": true }
+  },
+  "devDependencies": {
+    "@devmonks/subscriptions-core": "workspace:*",
+    "@types/node": "22.20.5",
+    "miniflare": "4.20260730.0",
+    "openapi-typescript": "7.13.0",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}
