@@ -145,7 +145,7 @@ interface Options {
   /** The error code Paddle refuses a plan change with. */
   changeError?: string;
   /** What Paddle answers to a preview of a change. */
-  preview?: object;
+  preview?: object | null;
   /** The first new transaction is answered with an outage. */
   failTransaction?: boolean;
   prices?: Price[];

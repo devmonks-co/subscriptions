@@ -1,8 +1,8 @@
 # subscriptions
 
 One shared core for paid access (a Better Auth plugin) plus one adapter per payment provider
-(RevenueCat, Paddle, NMI). Projects copy the packed packages into their own repository
-(`bun run pack`); nothing is published to npm. The guides for users are in `docs/`. The specs are in `openspec/specs/`; the design
+(RevenueCat, Paddle, NMI). The core and the Paddle and
+RevenueCat adapters are published to npm when a `v*` tag is pushed; NMI is stubs and stays private. The guides for users are in `docs/`. The specs are in `openspec/specs/`; the design
 is in `openspec/changes/archive/2026-11-17-add-subscriptions-core/`.
 
 ## Commands
@@ -12,7 +12,8 @@ Bun 1.4 is the package manager, Node 22 the runtime. Docker must be running for 
 
 - `bun install`
 - `bun run build`, `bun run typecheck`, `bun run lint`, `bun run test`
-- `bun run pack`: the four packages as `dist-packs/*.tgz` for projects to vendor
+- `bun run pack`: the packages as `dist-packs/*.tgz`, the files a release publishes
+- `bash scripts/version.sh set <version>`: the version of every published package
 
 ## Rules that matter most
 

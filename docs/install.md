@@ -6,46 +6,28 @@ Add the packages to your project, then create the database tables.
 
 ## Add the packages
 
-The packages aren't on npm yet. You build them once here, then keep the files in your own project,
-so your CI and Docker builds need nothing else.
-
-In this repository (you need Bun 1.4 and Node 22):
+Install the core, plus the adapter for each service you use:
 
 ```sh
-bun install && bun run pack   # builds, then writes dist-packs/core.tgz, revenuecat.tgz, nmi.tgz, paddle.tgz
+# web subscriptions with Paddle
+npm install @devmonks/subscriptions-core @devmonks/subscriptions-paddle
+
+# App Store and Google Play with RevenueCat
+npm install @devmonks/subscriptions-core @devmonks/subscriptions-revenuecat
 ```
 
-Copy the files you need into your project, for example into `vendor/subscriptions-core/`, and add
-them to your `package.json`. Your project also installs `better-auth`, `drizzle-orm` and `zod`
-itself, because the core uses your copy of each.
+Your project also needs `better-auth`, `drizzle-orm` and `zod`. Most Better Auth projects that use
+Drizzle already have them:
 
-```json
-{
-  "dependencies": {
-    "@devmonks/subscriptions-core": "file:./vendor/subscriptions-core/core.tgz",
-    "@devmonks/subscriptions-revenuecat": "file:./vendor/subscriptions-core/revenuecat.tgz",
-    "better-auth": "^1.7.4",
-    "drizzle-orm": "^0.45.4",
-    "zod": "^4.5.4"
-  }
-}
+```sh
+npm install better-auth drizzle-orm zod
 ```
-
-Always list the core yourself, as above. The adapters don't install it for you.
 
 ### Update to a new version
 
-1. In this repository, pull and run `bun run pack`.
-2. Copy the `.tgz` files over the project's `vendor/subscriptions-core/` ones.
-3. In the project, you must run `bun update @devmonks/subscriptions-core @devmonks/subscriptions-revenuecat`
-   (every package whose file you replaced).
-4. Apply any new migrations before you deploy the new code. On D1, copy the new `.sql` files into your
+1. Update all the `@devmonks/subscriptions-*` packages together. They always share one version.
+2. Apply any new migrations before you deploy the new code. On D1, copy the new `.sql` files into your
    `migrations_dir` first. If you skip this, routes such as `sync` and `purchases` can answer `500`.
-5. Commit the files and the lockfile together.
-
-**Don't skip step 3.** The file name stays the same, so your lockfile still points to the old
-contents. Without the update, `bun install --frozen-lockfile` either fails with
-`IntegrityCheckFailed` or, if the old files are cached, keeps running the old code without telling you.
 
 ## Create the tables
 

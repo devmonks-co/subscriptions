@@ -524,7 +524,10 @@ it('Paddle preview without a cost', async () => {
     { immediate_transaction: now, recurring_transaction_details: recurring },
     { immediate_transaction: now, next_billed_at: whole.next_billed_at },
     { ...whole, recurring_transaction_details: { totals: { total: '700' } } },
+    { ...whole, recurring_transaction_details: { totals: { total: '700', currency_code: null } } },
+    { ...whole, recurring_transaction_details: { totals: { total: '700', currency_code: '' } } },
     { ...whole, immediate_transaction: {} },
+    null,
   ];
   for (const answer of answers) {
     fakePaddle({ subscriptions: [subscription()], preview: answer });

@@ -100,7 +100,7 @@ When the payment is done the access is not there yet. The page the buyer lands o
 
 ## 6. Plugin, webhook and payment recovery
 
-Add the adapter (copy `paddle.tgz` into your project first, see [Install](install.md)):
+Add the adapter (see [Install](install.md) to get the package):
 
 ```ts
 import { paddle } from '@devmonks/subscriptions-paddle';
